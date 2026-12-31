@@ -4,933 +4,491 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPX AI - Advanced AI Assistant</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%23667eea'/><stop offset='100%' stop-color='%23764ba2'/></linearGradient></defs><circle cx='50' cy='50' r='45' fill='url(%23g)'/><text x='50' y='65' font-size='40' fill='white' text-anchor='middle' font-family='Arial'>M</text></svg>">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%231b2a80'/><path d='M7 24V8l9 10 9-10v16' fill='none' stroke='%23ffec80' stroke-width='4'/></svg>">
+    <meta name="theme-color" content="#1b2a80">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Golos+Text:wght@400;600&family=JetBrains+Mono&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
     <style>
         :root {
-            /* MPX AI Brand Colors */
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-            --success-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-            --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-            
-            --primary-color: #667eea;
-            --primary-dark: #4c63d2;
-            --secondary-color: #764ba2;
-            --accent-color: #4facfe;
-            --success-color: #43e97b;
-            --warning-color: #fa709a;
-            --error-color: #ff6b6b;
-            
-            /* Gray Scale */
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-200: #e5e7eb;
-            --gray-300: #d1d5db;
-            --gray-400: #9ca3af;
-            --gray-500: #6b7280;
-            --gray-600: #4b5563;
-            --gray-700: #374151;
-            --gray-800: #1f2937;
-            --gray-900: #111827;
-            --gray-950: #030712;
-            
-            /* Layout */
-            --sidebar-width: 280px;
-            --border-color: rgba(255, 255, 255, 0.1);
-            --hover-bg: rgba(255, 255, 255, 0.08);
-            --text-primary: #ffffff;
-            --text-secondary: #e2e8f0;
-            --text-tertiary: #94a3b8;
-            --bg-primary: #0f172a;
-            --bg-secondary: #1e293b;
-            --bg-tertiary: #334155;
-            
-            /* Animation Variables */
-            --animation-speed: 0.3s;
-            --animation-curve: cubic-bezier(0.4, 0, 0.2, 1);
-            --float-offset: 10px;
+            --paper: #fbfcfe;
+            --rule: #d5e2f1;
+            --margin-red: #e2574c;
+            --ink: #1b2a80;
+            --ink-deep: #131e5e;
+            --ink-soft: #51598a;
+            --text: #1a2047;
+            --highlight: #ffec80;
+            --danger: #b92d22;
+            --white: #ffffff;
+
+            --font-display: "Dela Gothic One", "Golos Text", "Noto Sans", sans-serif;
+            --font-body: "Golos Text", "Noto Sans", sans-serif;
+            --font-code: "JetBrains Mono", Consolas, monospace;
+
+            /* Everything on the page sits on this ruled line height */
+            --line: 28px;
+            --margin: clamp(120px, 13vw, 250px);
+            --gutter: 28px;
+            --column: 720px;
+            --sidebar-width: 272px;
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: "Inter", "Söhne", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
-            background: radial-gradient(ellipse at top, #0f172a 0%, #020617 100%);
-            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: var(--line);
+            background: var(--paper);
+            color: var(--text);
+            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            height: 100vh;
-            position: relative;
         }
 
-        /* Animated Background */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
-            animation: backgroundShift 10s ease-in-out infinite;
-            z-index: -1;
-        }
+        button, textarea { font: inherit; color: inherit; }
+        button { cursor: pointer; background: none; border: 0; }
+        svg { flex-shrink: 0; }
+        :focus-visible { outline: 3px solid var(--margin-red); outline-offset: 2px; }
+        ::selection { background: var(--highlight); color: var(--text); }
 
-        @keyframes backgroundShift {
-            0%, 100% { 
-                background: 
-                    radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                    radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
-                    radial-gradient(circle at 40% 40%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
-            }
-            50% { 
-                background: 
-                    radial-gradient(circle at 80% 20%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-                    radial-gradient(circle at 20% 80%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
-                    radial-gradient(circle at 60% 60%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
-            }
-        }
+        .app { display: flex; height: 100%; }
 
-        /* Floating Particles */
-        .floating-particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: -1;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--primary-gradient);
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-            opacity: 0.3;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-10px) rotate(180deg); }
-        }
-
-        .app {
-            display: flex;
-            height: 100vh;
-            position: relative;
-        }
-
-        /* Sidebar Styles */
+        /* Sidebar: the cover of the exercise book */
         .sidebar {
             width: var(--sidebar-width);
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(2, 6, 23, 0.98) 100%);
-            backdrop-filter: blur(20px);
-            border-right: 1px solid var(--border-color);
+            flex-shrink: 0;
             display: flex;
             flex-direction: column;
-            transition: all var(--animation-speed) var(--animation-curve);
-            position: relative;
-            z-index: 1000;
-            box-shadow: 0 0 50px rgba(102, 126, 234, 0.1);
+            background: var(--ink);
+            color: var(--white);
+            z-index: 20;
         }
+        .sidebar.collapsed { display: none; }
+        .sidebar :focus-visible { outline-color: var(--highlight); }
 
-        .sidebar::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 2px;
-            background: var(--primary-gradient);
-            opacity: 0.8;
-        }
+        .sidebar-header { padding: 20px 16px 16px; }
 
-        .sidebar.collapsed {
-            width: 0;
-            border: none;
-            overflow: hidden;
-        }
-
-        .sidebar-header {
-            padding: 8px;
-            border-bottom: 1px solid var(--border-color);
+        .cover-label {
+            background: var(--paper);
+            color: var(--ink);
+            padding: 14px 16px 18px;
+            margin-bottom: 16px;
+            border-radius: 3px;
+            font: 34px/42px var(--font-display);
+            background-image: linear-gradient(var(--rule), var(--rule)), linear-gradient(var(--rule), var(--rule));
+            background-size: calc(100% - 32px) 1px;
+            background-position: 16px calc(100% - 16px), 16px calc(100% - 8px);
+            background-repeat: no-repeat;
         }
 
         .new-chat-btn {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             width: 100%;
-            padding: 14px 16px;
-            background: var(--primary-gradient);
-            border: none;
-            border-radius: 12px;
-            color: white;
-            font-size: 14px;
+            min-height: 48px;
+            padding: 8px 16px;
+            background: var(--highlight);
+            color: var(--ink-deep);
+            border-radius: 3px;
             font-weight: 600;
-            cursor: pointer;
-            transition: all var(--animation-speed) var(--animation-curve);
-            font-family: inherit;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            font-size: 16px;
+            text-align: start;
         }
+        .new-chat-btn:hover { background: var(--white); }
+        .new-chat-btn:active { transform: translateY(1px); }
 
-        .new-chat-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.6s;
-        }
-
-        .new-chat-btn:hover::before {
-            left: 100%;
-        }
-
-        .new-chat-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-        }
-
-        .new-chat-btn:active {
-            transform: translateY(0);
-        }
-
-        .conversations {
-            flex: 1;
-            overflow-y: auto;
-            padding: 8px;
-        }
+        .conversations { flex: 1; overflow-y: auto; padding: 0 16px 16px; }
 
         .conversation-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px;
-            margin: 2px 0;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            color: var(--text-secondary);
-            transition: all 0.2s;
-            position: relative;
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .2);
+            font-size: 15px;
+            text-align: start;
+            color: #dde3ff;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+        .conversation-item:hover { background: var(--ink-deep); color: var(--white); }
+        .conversation-item.active { background: var(--paper); color: var(--ink); font-weight: 600; }
+        .conversation-item:focus-visible { outline-offset: -3px; }
 
-        .conversation-item:hover {
-            background: var(--hover-bg);
-            color: var(--text-primary);
-        }
+        /* Page */
+        .main { flex: 1; min-width: 0; display: flex; flex-direction: column; position: relative; }
 
-        .conversation-item.active {
-            background: rgba(52, 53, 65, 0.8);
-            color: var(--text-primary);
-        }
-
-        .conversation-item .icon {
-            flex-shrink: 0;
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Main Content */
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: linear-gradient(180deg, #343541 0%, #2d2d2d 100%);
-            position: relative;
+        /* The red margin runs the full height of the page */
+        .main::before {
+            content: '';
+            position: absolute;
+            inset-block: 0;
+            left: var(--margin);
+            width: 2px;
+            background: var(--margin-red);
+            opacity: .6;
+            pointer-events: none;
+            z-index: 1;
         }
 
         .main-header {
             display: flex;
             align-items: center;
-            padding: 12px 16px;
-            border-bottom: 1px solid var(--border-color);
-            background: rgba(52, 53, 65, 0.8);
-            backdrop-filter: blur(10px);
-            position: relative;
+            gap: 12px;
+            min-height: 64px;
+            padding: 8px 20px;
+            background: var(--paper);
+            border-bottom: 2px solid var(--ink);
+            font-size: 15px;
         }
 
         .sidebar-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            background: transparent;
-            border: none;
-            border-radius: 6px;
-            color: var(--text-primary);
-            cursor: pointer;
-            margin-right: 12px;
-            transition: all 0.2s;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 3px;
+            color: var(--ink);
+        }
+        .sidebar-toggle:hover, .language-selector:hover { background: var(--highlight); }
+
+        .model-name {
+            margin-left: max(0px, calc(var(--margin) + var(--gutter) - 76px));
+            color: var(--ink-soft);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .sidebar-toggle:hover {
-            background: var(--hover-bg);
-        }
-
-        .model-selector {
+        .language-menu { position: relative; margin-left: auto; }
+        .language-selector {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 8px 12px;
-            background: rgba(0, 0, 0, 0.1);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            color: var(--text-primary);
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s;
+            min-height: 44px;
+            padding: 0 12px;
+            border-radius: 3px;
+            color: var(--ink);
+            font-weight: 600;
         }
-
-        .model-selector:hover {
-            background: rgba(0, 0, 0, 0.2);
-        }
-
-        /* Chat Area */
-        .chat-container {
-            flex: 1;
+        .language-dropdown {
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 0;
+            z-index: 10;
+            width: 210px;
+            max-height: min(380px, 60vh);
             overflow-y: auto;
-            position: relative;
+            background: var(--white);
+            border: 2px solid var(--ink);
+            border-radius: 3px;
         }
+        .language-option {
+            display: block;
+            width: 100%;
+            min-height: 44px;
+            padding: 8px 14px;
+            text-align: start;
+            border-bottom: 1px solid var(--rule);
+        }
+        .language-option:last-child { border-bottom: 0; }
+        .language-option:hover { background: var(--highlight); }
+        .language-option.active { background: var(--ink); color: var(--white); }
+        .language-option:focus-visible { outline-offset: -3px; }
+
+        .chat-container { flex: 1; overflow-y: auto; }
 
         .messages {
             min-height: 100%;
-            display: flex;
-            flex-direction: column;
+            padding: var(--line) 0 calc(var(--line) * 2);
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0 calc(var(--line) - 1px),
+                var(--rule) calc(var(--line) - 1px) var(--line)
+            );
         }
 
         .message {
-            display: flex;
-            padding: 24px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            animation: fadeIn 0.5s ease-out;
+            display: grid;
+            grid-template-columns: var(--margin) minmax(0, 1fr);
+            margin-bottom: var(--line);
         }
-
-        .message.user {
-            background: linear-gradient(90deg, rgba(16, 185, 129, 0.02) 0%, transparent 100%);
-        }
-
-        .message.assistant {
-            background: linear-gradient(90deg, rgba(139, 92, 246, 0.02) 0%, transparent 100%);
-        }
-
-        .message-inner {
-            max-width: 768px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px;
-            display: flex;
-            gap: 16px;
-        }
-
-        .message-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 16px;
+        .message-author {
+            padding: 0 16px;
+            text-align: right;
+            font-size: 15px;
             font-weight: 600;
-            flex-shrink: 0;
-            position: relative;
-            overflow: hidden;
+            color: var(--ink);
         }
-
-        .message.user .message-avatar {
-            background: linear-gradient(135deg, var(--green-500), var(--green-600));
-            color: white;
-        }
-
-        .message.assistant .message-avatar {
-            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
-            color: white;
-        }
-
         .message-content {
-            flex: 1;
+            max-width: calc(var(--column) + var(--gutter) * 2);
+            padding: 0 var(--gutter);
             min-width: 0;
         }
-
-        .message-text {
-            line-height: 1.7;
-            font-size: 16px;
-            color: var(--text-primary);
+        .message-text { overflow-wrap: anywhere; }
+        .message-text > * + * { margin-top: var(--line); }
+        .message.user .message-text {
+            width: fit-content;
+            max-width: 100%;
+            padding: 0 10px;
+            margin-left: -10px;
+            background: var(--highlight);
         }
 
-        .message-text p {
-            margin: 0 0 16px 0;
-        }
-
-        .message-text p:last-child {
-            margin-bottom: 0;
-        }
-
-        .message-text h1, .message-text h2, .message-text h3 {
-            margin: 24px 0 16px 0;
-            color: var(--text-primary);
-        }
-
-        .message-text ul, .message-text ol {
-            margin: 16px 0;
-            padding-left: 24px;
-        }
-
-        .message-text li {
-            margin: 8px 0;
-        }
-
-        .message-text pre {
-            background: #0d1117;
-            border: 1px solid #30363d;
-            border-radius: 8px;
-            padding: 16px;
-            margin: 16px 0;
-            overflow-x: auto;
-            position: relative;
-        }
-
+        .message-text h1, .message-text h2, .message-text h3 { color: var(--ink); line-height: var(--line); }
+        .message-text h1 { font-size: 24px; }
+        .message-text h2 { font-size: 21px; }
+        .message-text h3 { font-size: 18px; }
+        .message-text ul, .message-text ol { padding-inline-start: 26px; }
+        .message-text li::marker { color: var(--margin-red); }
+        .message-text a { color: var(--ink); text-underline-offset: 4px; }
+        .message-text img { max-width: 100%; }
+        .message-text blockquote { padding-inline-start: 20px; color: var(--ink-soft); }
+        .message-text table { display: block; overflow-x: auto; border-collapse: collapse; }
+        .message-text th, .message-text td { background: var(--white); padding: 0 12px; box-shadow: inset 0 0 0 1px var(--rule); text-align: start; }
         .message-text code {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            padding: 2px 6px;
-            font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+            font-family: var(--font-code);
             font-size: 14px;
+            background: #e6edf9;
+            padding: 2px 5px;
+            border-radius: 2px;
         }
 
-        .message-text pre code {
-            background: none;
-            padding: 0;
-            border-radius: 0;
-        }
-
+        .code-block { background: var(--white); box-shadow: 0 0 0 2px var(--ink); border-radius: 2px; }
         .code-block-header {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
-            padding: 8px 12px;
-            background: #161b22;
-            border-bottom: 1px solid #30363d;
-            font-size: 12px;
-            color: var(--text-tertiary);
+            height: calc(var(--line) * 1.5);
+            padding: 0 4px 0 16px;
+            background: var(--ink);
+            color: var(--white);
+            font-size: 14px;
         }
+        .copy-btn { min-height: 36px; padding: 0 12px; font-weight: 600; }
+        .copy-btn:hover { color: var(--highlight); }
+        .copy-btn:focus-visible { outline-color: var(--highlight); outline-offset: -3px; }
+        .message-text pre { padding: calc(var(--line) * .75) 16px; overflow-x: auto; background: var(--white); }
+        .message-text pre code, .message-text pre code.hljs { background: none; padding: 0; line-height: var(--line); overflow-wrap: normal; }
 
-        .copy-btn {
-            background: none;
-            border: 1px solid #30363d;
-            border-radius: 4px;
-            color: var(--text-tertiary);
-            padding: 4px 8px;
-            cursor: pointer;
-            font-size: 11px;
-            transition: all 0.2s;
-        }
-
-        .copy-btn:hover {
-            background: #21262d;
-            color: var(--text-primary);
-        }
-
-        .message-actions {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 16px;
-            opacity: 0;
-            transition: opacity 0.2s;
-        }
-
-        .message:hover .message-actions {
-            opacity: 1;
-        }
-
+        .message-actions { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: calc(var(--line) / 2); }
         .action-btn {
             display: flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            background: transparent;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            color: var(--text-tertiary);
-            font-size: 13px;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-family: inherit;
-        }
-
-        .action-btn:hover {
-            background: var(--hover-bg);
-            color: var(--text-primary);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Input Area */
-        .input-area {
-            padding: 20px;
-            background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.1) 100%);
-        }
-
-        .input-container {
-            max-width: 768px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .input-wrapper {
-            position: relative;
-            background: #40414f;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: all 0.2s;
-            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
-        }
-
-        .input-wrapper:focus-within {
-            border-color: var(--green-500);
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.1);
-        }
-
-        .input-field {
-            width: 100%;
-            min-height: 52px;
-            max-height: 200px;
-            padding: 16px 50px 16px 16px;
-            background: transparent;
-            border: none;
-            outline: none;
-            color: var(--text-primary);
-            font-size: 16px;
-            font-family: inherit;
-            line-height: 1.5;
-            resize: none;
-        }
-
-        .input-field::placeholder {
-            color: var(--text-tertiary);
-        }
-
-        .send-btn {
-            position: absolute;
-            right: 8px;
-            bottom: 8px;
-            width: 36px;
-            height: 36px;
-            background: linear-gradient(135deg, var(--green-500), var(--green-600));
-            border: none;
-            border-radius: 8px;
-            color: white;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
-        }
-
-        .send-btn:hover:not(:disabled) {
-            background: linear-gradient(135deg, var(--green-600), #047857);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
-        }
-
-        .send-btn:disabled {
-            background: var(--gray-600);
-            cursor: not-allowed;
-            box-shadow: none;
-            transform: none;
-        }
-
-        .stop-btn {
-            background: linear-gradient(135deg, var(--red-500), #dc2626);
-            box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
-        }
-
-        .stop-btn:hover {
-            background: linear-gradient(135deg, #dc2626, #b91c1c);
-            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
-        }
-
-        /* Typing Indicator */
-        .typing-indicator {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 8px 0;
-        }
-
-        .typing-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--text-tertiary);
-            animation: typing 1.4s infinite ease-in-out;
-        }
-
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-        @keyframes typing {
-            0%, 60%, 100% { opacity: 0.3; transform: scale(1); }
-            30% { opacity: 1; transform: scale(1.2); }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Empty State */
-        .empty-state {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .empty-state .logo {
-            width: 120px;
-            height: 120px;
-            background: var(--primary-gradient);
-            border-radius: 24px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            font-weight: bold;
-            color: white;
-            margin-bottom: 32px;
-            animation: logoFloat 3s ease-in-out infinite, logoGlow 2s ease-in-out infinite alternate;
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .empty-state .logo::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            animation: logoShine 3s linear infinite;
-        }
-
-        .empty-state .logo::after {
-            content: 'MPX';
-            position: relative;
-            z-index: 2;
-        }
-
-        @keyframes logoFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            33% { transform: translateY(-10px) rotate(2deg); }
-            66% { transform: translateY(5px) rotate(-1deg); }
-        }
-
-        @keyframes logoGlow {
-            from { box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3); }
-            to { box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6), 0 0 50px rgba(102, 126, 234, 0.2); }
-        }
-
-        @keyframes logoShine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .empty-state h1 {
-            font-size: 56px;
-            font-weight: 800;
-            margin-bottom: 16px;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-align: center;
-            letter-spacing: -0.02em;
-            animation: titlePulse 4s ease-in-out infinite;
-        }
-
-        @keyframes titlePulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.02); }
-        }
-
-        .empty-state p {
-            font-size: 18px;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-        }
-
-        .example-prompts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 16px;
-            max-width: 800px;
-            width: 100%;
-        }
-
-        .example-prompt {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            backdrop-filter: blur(10px);
-        }
-
-        .example-prompt:hover {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        .example-prompt .icon {
-            font-size: 24px;
-            margin-bottom: 12px;
-        }
-
-        .example-prompt h3 {
-            color: var(--text-primary);
-            font-size: 16px;
+            gap: 8px;
+            min-height: 42px;
+            color: var(--ink);
+            font-size: 15px;
             font-weight: 600;
-            margin-bottom: 8px;
         }
+        .action-btn:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
-        .example-prompt p {
-            color: var(--text-secondary);
-            font-size: 14px;
-            line-height: 1.5;
-            margin: 0;
+        .error-message { color: var(--danger); }
+        .error-message strong { display: block; }
+        .error-message small { font-size: 15px; }
+        .message.error .message-author { color: var(--danger); }
+
+        /* Three dots, written as a pen would */
+        .typing-indicator { display: flex; align-items: center; gap: 7px; height: var(--line); }
+        .typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); animation: write 1.2s infinite; }
+        .typing-dot:nth-child(2) { animation-delay: .2s; }
+        .typing-dot:nth-child(3) { animation-delay: .4s; }
+        @keyframes write { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+
+        /* Fresh page */
+        .empty-state {
+            padding: var(--line) var(--gutter) 0;
+            margin-left: var(--margin);
+            max-width: calc(var(--column) + var(--gutter) * 2 + 60px);
         }
+        .empty-state h1 {
+            font: 400 64px/84px var(--font-display);
+            color: var(--ink);
+            text-wrap: balance;
+            margin-bottom: calc(var(--line) * 2);
+        }
+        .example-prompt {
+            display: grid;
+            grid-template-columns: 210px minmax(0, 1fr);
+            width: calc(100% + 20px);
+            margin: 0 -10px var(--line);
+            padding: 0 10px;
+            text-align: start;
+        }
+        .example-prompt strong { font-weight: 600; color: var(--ink); }
+        .example-prompt:hover { background: var(--highlight); }
 
-        /* Error States */
-        .error-message {
-            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(220, 38, 38, 0.05));
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 8px;
-            padding: 16px;
-            color: #fecaca;
-            margin: 16px 0;
+        /* Composer */
+        .input-area {
+            padding: 16px var(--gutter) 20px;
+            padding-left: calc(var(--margin) + var(--gutter));
+            background: var(--paper);
+            border-top: 2px solid var(--ink);
+        }
+        .input-wrapper {
             display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            :root {
-                --sidebar-width: 280px;
-            }
-            
-            .sidebar {
-                position: fixed;
-                height: 100%;
-                z-index: 2000;
-                transform: translateX(-100%);
-            }
-            
-            .sidebar.open {
-                transform: translateX(0);
-            }
-            
-            .sidebar.collapsed {
-                transform: translateX(-100%);
-            }
-
-            .message-inner {
-                padding: 0 16px;
-            }
-
-            .input-area {
-                padding: 16px;
-            }
-
-            .example-prompts {
-                grid-template-columns: 1fr;
-                gap: 12px;
-            }
-        }
-
-        /* Scrollbar Styling */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.2);
+            align-items: flex-end;
+            max-width: var(--column);
+            background: var(--white);
+            border: 2px solid var(--ink);
             border-radius: 3px;
         }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.3);
+        .input-wrapper:focus-within { box-shadow: 0 0 0 4px var(--highlight); }
+        .input-field {
+            flex: 1;
+            min-width: 0;
+            height: 56px;
+            min-height: 56px;
+            max-height: 200px;
+            padding: 14px 16px;
+            background: none;
+            border: 0;
+            outline: 0;
+            resize: none;
         }
-
-        /* Loading States */
-        .loading {
-            opacity: 0.7;
-            pointer-events: none;
+        .input-field::placeholder { color: var(--ink-soft); opacity: 1; }
+        .send-btn {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            margin: 6px;
+            border-radius: 2px;
+            background: var(--ink);
+            color: var(--white);
         }
+        .send-btn:hover:not(:disabled) { background: var(--ink-deep); }
+        .send-btn:active:not(:disabled) { transform: translateY(1px); }
+        .send-btn:disabled { background: #e3e8f3; color: #7880a6; cursor: not-allowed; }
+        .send-btn.stop-btn { background: var(--danger); }
 
-        .skeleton {
-            background: linear-gradient(90deg, rgba(255, 255, 255, 0.1) 25%, rgba(255, 255, 255, 0.2) 50%, rgba(255, 255, 255, 0.1) 75%);
-            background-size: 200% 100%;
-            animation: loading 1.5s infinite;
-        }
-
-        @keyframes loading {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
-
-        /* Mobile Overlay */
-        .mobile-overlay {
-            display: none;
+        .toast {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 1500;
+            top: 76px;
+            right: 20px;
+            z-index: 40;
+            max-width: calc(100vw - 40px);
+            padding: 10px 18px;
+            background: var(--ink);
+            color: var(--white);
+            border-radius: 3px;
+            font-size: 15px;
+        }
+
+        .mobile-overlay { display: none; }
+
+        .conversations { scrollbar-color: rgba(255, 255, 255, .4) transparent; scrollbar-width: thin; }
+        .chat-container, .language-dropdown { scrollbar-color: #a9b5d6 transparent; }
+
+        @media (max-width: 1100px) {
+            .example-prompt { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 768px) {
+            :root { --margin: 20px; --gutter: 16px; }
+
+            .sidebar, .sidebar.collapsed {
+                display: flex;
+                position: fixed;
+                inset: 0 auto 0 0;
+                width: min(var(--sidebar-width), 84vw);
+                visibility: hidden;
+                transform: translateX(-100%);
+                transition: transform .22s ease-out, visibility .22s;
+            }
+            .sidebar.open { visibility: visible; transform: none; }
             .mobile-overlay.active {
                 display: block;
+                position: fixed;
+                inset: 0;
+                z-index: 15;
+                background: rgba(19, 30, 94, .5);
             }
+
+            .main::before { top: 64px; }
+            .main-header { padding: 8px; gap: 4px; }
+            .model-name { margin-left: 0; }
+            .message { display: block; padding-left: var(--margin); }
+            .message-author { padding: 0 var(--gutter); text-align: left; }
+            .empty-state { padding-top: 0; }
+            .empty-state h1 { font-size: 38px; line-height: 56px; margin-bottom: var(--line); }
+            .input-area { padding-block: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
 <body>
-    <div class="floating-particles" id="floatingParticles"></div>
-    
     <div class="app">
         <div class="mobile-overlay" id="mobileOverlay"></div>
-        
-        <!-- Sidebar -->
-        <nav class="sidebar" id="sidebar">
+
+        <nav class="sidebar" id="sidebar" aria-label="Chats">
             <div class="sidebar-header">
+                <div class="cover-label">MPX AI</div>
                 <button class="new-chat-btn" id="newChatBtn">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
-                    </svg>
-                    New chat
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg>
+                    <span id="newChatLabel">New chat</span>
                 </button>
             </div>
-            <div class="conversations" id="conversations">
-                <!-- Dynamic content -->
-            </div>
+            <div class="conversations" id="conversations"></div>
         </nav>
 
-        <!-- Main Content -->
         <main class="main">
             <header class="main-header">
-                <button class="sidebar-toggle" id="sidebarToggle">
-                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
-                    </svg>
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Show or hide chats">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 22 22" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18"/></svg>
                 </button>
-                <div class="model-selector" id="modelSelector">
-                    <div style="width: 20px; height: 20px; background: var(--primary-gradient); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px;">M</div>
-                    MPX AI - Advanced Model
-                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16">
-                        <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
-                    </svg>
-                </div>
-                <div class="language-selector" id="languageSelector">
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M4.545 6.714 4.11 8H3l1.862-5h1.284L8 8H6.833l-.435-1.286H4.545zM5.1 5.995h1.391L5.549 4.1h-.1l-.35 1.895z"/>
-                        <path d="M0 2a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3h3a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3H2a2 2 0 0 1-2-2V2zm2-1a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H2zm7.138 9.995c.193.301.402.583.63.846-.748.575-1.673 1.001-2.768 1.292.178.217.451.635.555.867 1.125-.359 2.08-.844 2.886-1.494.777.665 1.739 1.165 2.93 1.472.133-.254.414-.673.629-.89-1.125-.253-2.057-.694-2.82-1.284.681-.747 1.222-1.651 1.621-2.757H14V8h-3v1.047h.765c-.318.844-.74 1.546-1.272 2.13a6.066 6.066 0 0 1-.415-.492 1.988 1.988 0 0 1-.94.31z"/>
-                    </svg>
-                    <span id="currentLanguage">English</span>
+                <div class="model-name" id="modelName">MPX AI - Advanced Model</div>
+                <div class="language-menu" id="languageMenu">
+                    <button class="language-selector" id="languageSelector" aria-expanded="false" aria-label="Change language">
+                        <span id="currentLanguage">English</span>
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4l5 5 5-5"/></svg>
+                    </button>
                 </div>
             </header>
 
             <div class="chat-container" id="chatContainer">
                 <div class="messages" id="messages">
                     <div class="empty-state" id="emptyState">
-                        <div class="logo"></div>
-                        <h1>MPX AI</h1>
-                        <p id="welcomeMessage">How can I help you today?</p>
+                        <h1 id="welcomeMessage" dir="auto">How can I help you today?</h1>
                         <div class="example-prompts">
-                            <div class="example-prompt" data-prompt="Write a Python function to solve the Fibonacci sequence using dynamic programming">
-                                <div class="icon">💻</div>
-                                <h3>Code & Programming</h3>
-                                <p>Write a Python function to solve the Fibonacci sequence using dynamic programming</p>
-                            </div>
-                            <div class="example-prompt" data-prompt="Explain quantum computing and its potential applications in simple terms">
-                                <div class="icon">🔬</div>
-                                <h3>Explain Concepts</h3>
-                                <p>Explain quantum computing and its potential applications in simple terms</p>
-                            </div>
-                            <div class="example-prompt" data-prompt="Create a comprehensive marketing strategy for a sustainable fashion startup">
-                                <div class="icon">📈</div>
-                                <h3>Business & Strategy</h3>
-                                <p>Create a comprehensive marketing strategy for a sustainable fashion startup</p>
-                            </div>
-                            <div class="example-prompt" data-prompt="Write a creative short story about AI and humans collaborating to solve climate change">
-                                <div class="icon">✨</div>
-                                <h3>Creative Writing</h3>
-                                <p>Write a creative short story about AI and humans collaborating to solve climate change</p>
-                            </div>
+                            <button class="example-prompt" data-prompt="Write a Python function to solve the Fibonacci sequence using dynamic programming">
+                                <strong>Code &amp; Programming</strong>
+                                <span>Write a Python function to solve the Fibonacci sequence using dynamic programming</span>
+                            </button>
+                            <button class="example-prompt" data-prompt="Explain quantum computing and its potential applications in simple terms">
+                                <strong>Explain Concepts</strong>
+                                <span>Explain quantum computing and its potential applications in simple terms</span>
+                            </button>
+                            <button class="example-prompt" data-prompt="Create a comprehensive marketing strategy for a sustainable fashion startup">
+                                <strong>Business &amp; Strategy</strong>
+                                <span>Create a comprehensive marketing strategy for a sustainable fashion startup</span>
+                            </button>
+                            <button class="example-prompt" data-prompt="Write a creative short story about AI and humans collaborating to solve climate change">
+                                <strong>Creative Writing</strong>
+                                <span>Write a creative short story about AI and humans collaborating to solve climate change</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="input-area">
-                <div class="input-container">
-                    <div class="input-wrapper">
-                        <textarea 
-                            class="input-field" 
-                            id="messageInput" 
-                            placeholder="Message ChatGPT..."
-                            rows="1"
-                        ></textarea>
-                        <button class="send-btn" id="sendBtn" title="Send message">
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" id="sendIcon">
-                                <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576 6.636 10.07Zm6.787-8.201L1.591 6.602l4.339 2.76 7.494-7.493Z"/>
-                            </svg>
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" id="stopIcon" style="display: none;">
-                                <path d="M5.5 3.5A1.5 1.5 0 0 1 7 2h2a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 9 14H7a1.5 1.5 0 0 1-1.5-1.5v-9Z"/>
-                            </svg>
-                        </button>
-                    </div>
+                <div class="input-wrapper">
+                    <textarea class="input-field" id="messageInput" placeholder="Message MPX AI..." aria-label="Message" rows="1" dir="auto"></textarea>
+                    <button class="send-btn" id="sendBtn" title="Send message" aria-label="Send message">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 18 18" id="sendIcon" aria-hidden="true"><path d="M9 16V2M3 8l6-6 6 6"/></svg>
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16" id="stopIcon" style="display: none;" aria-hidden="true"><path d="M2 2h12v12H2z"/></svg>
+                    </button>
                 </div>
             </div>
         </main>
@@ -972,7 +530,7 @@
                 this.languages = {
                     en: {
                         name: 'English',
-                        newChat: '✨ New chat',
+                        newChat: 'New chat',
                         placeholder: 'Message MPX AI...',
                         thinking: 'MPX AI is thinking...',
                         error: 'Something went wrong. Please try again.',
@@ -985,7 +543,7 @@
                     },
                     es: {
                         name: 'Español',
-                        newChat: '✨ Nuevo chat',
+                        newChat: 'Nuevo chat',
                         placeholder: 'Mensaje a MPX AI...',
                         thinking: 'MPX AI está pensando...',
                         error: 'Algo salió mal. Por favor, inténtalo de nuevo.',
@@ -998,7 +556,7 @@
                     },
                     fr: {
                         name: 'Français',
-                        newChat: '✨ Nouveau chat',
+                        newChat: 'Nouveau chat',
                         placeholder: 'Message à MPX AI...',
                         thinking: 'MPX AI réfléchit...',
                         error: 'Quelque chose s\'est mal passé. Veuillez réessayer.',
@@ -1011,7 +569,7 @@
                     },
                     de: {
                         name: 'Deutsch',
-                        newChat: '✨ Neuer Chat',
+                        newChat: 'Neuer Chat',
                         placeholder: 'Nachricht an MPX AI...',
                         thinking: 'MPX AI denkt nach...',
                         error: 'Etwas ist schief gelaufen. Bitte versuchen Sie es erneut.',
@@ -1024,7 +582,7 @@
                     },
                     zh: {
                         name: '中文',
-                        newChat: '✨ 新对话',
+                        newChat: '新对话',
                         placeholder: '向 MPX AI 发送消息...',
                         thinking: 'MPX AI 正在思考...',
                         error: '出现错误，请重试。',
@@ -1037,7 +595,7 @@
                     },
                     ja: {
                         name: '日本語',
-                        newChat: '✨ 新しいチャット',
+                        newChat: '新しいチャット',
                         placeholder: 'MPX AIにメッセージ...',
                         thinking: 'MPX AIが考えています...',
                         error: '何か問題が発生しました。もう一度お試しください。',
@@ -1050,7 +608,7 @@
                     },
                     ko: {
                         name: '한국어',
-                        newChat: '✨ 새 채팅',
+                        newChat: '새 채팅',
                         placeholder: 'MPX AI에게 메시지...',
                         thinking: 'MPX AI가 생각하고 있습니다...',
                         error: '문제가 발생했습니다. 다시 시도해 주세요.',
@@ -1063,7 +621,7 @@
                     },
                     ru: {
                         name: 'Русский',
-                        newChat: '✨ Новый чат',
+                        newChat: 'Новый чат',
                         placeholder: 'Сообщение для MPX AI...',
                         thinking: 'MPX AI думает...',
                         error: 'Что-то пошло не так. Пожалуйста, попробуйте снова.',
@@ -1076,7 +634,7 @@
                     },
                     pt: {
                         name: 'Português',
-                        newChat: '✨ Novo chat',
+                        newChat: 'Novo chat',
                         placeholder: 'Mensagem para MPX AI...',
                         thinking: 'MPX AI está pensando...',
                         error: 'Algo deu errado. Por favor, tente novamente.',
@@ -1089,7 +647,7 @@
                     },
                     it: {
                         name: 'Italiano',
-                        newChat: '✨ Nuova chat',
+                        newChat: 'Nuova chat',
                         placeholder: 'Messaggio a MPX AI...',
                         thinking: 'MPX AI sta pensando...',
                         error: 'Qualcosa è andato storto. Riprova.',
@@ -1102,7 +660,7 @@
                     },
                     ar: {
                         name: 'العربية',
-                        newChat: '✨ محادثة جديدة',
+                        newChat: 'محادثة جديدة',
                         placeholder: 'رسالة إلى MPX AI...',
                         thinking: 'MPX AI يفكر...',
                         error: 'حدث خطأ ما. يرجى المحاولة مرة أخرى.',
@@ -1115,7 +673,7 @@
                     },
                     hi: {
                         name: 'हिंदी',
-                        newChat: '✨ नई चैट',
+                        newChat: 'नई चैट',
                         placeholder: 'MPX AI को संदेश...',
                         thinking: 'MPX AI सोच रहा है...',
                         error: 'कुछ गलत हुआ। कृपया पुनः प्रयास करें।',
@@ -1128,7 +686,7 @@
                     },
                     tr: {
                         name: 'Türkçe',
-                        newChat: '✨ Yeni sohbet',
+                        newChat: 'Yeni sohbet',
                         placeholder: 'MPX AI\'ya mesaj...',
                         thinking: 'MPX AI düşünüyor...',
                         error: 'Bir şeyler ters gitti. Lütfen tekrar deneyin.',
@@ -1141,7 +699,7 @@
                     },
                     pl: {
                         name: 'Polski',
-                        newChat: '✨ Nowy chat',
+                        newChat: 'Nowy chat',
                         placeholder: 'Wiadomość do MPX AI...',
                         thinking: 'MPX AI myśli...',
                         error: 'Coś poszło nie tak. Spróbuj ponownie.',
@@ -1154,7 +712,7 @@
                     },
                     nl: {
                         name: 'Nederlands',
-                        newChat: '✨ Nieuwe chat',
+                        newChat: 'Nieuwe chat',
                         placeholder: 'Bericht naar MPX AI...',
                         thinking: 'MPX AI denkt na...',
                         error: 'Er is iets misgegaan. Probeer het opnieuw.',
@@ -1167,7 +725,7 @@
                     },
                     sv: {
                         name: 'Svenska',
-                        newChat: '✨ Ny chatt',
+                        newChat: 'Ny chatt',
                         placeholder: 'Meddelande till MPX AI...',
                         thinking: 'MPX AI tänker...',
                         error: 'Något gick fel. Försök igen.',
@@ -1184,7 +742,7 @@
                 this.initializeElements();
                 this.bindEvents();
                 this.renderConversations();
-                this.createFloatingParticles();
+                this.handleInputChange();
                 
                 // Auto-start new conversation if none exist
                 if (this.conversations.length === 0) {
@@ -1225,13 +783,8 @@
             }
 
             updateUILanguage() {
-                this.newChatBtn.innerHTML = `
-                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
-                    </svg>
-                    ${this.t('newChat')}
-                `;
+                document.documentElement.lang = this.currentLanguage;
+                document.getElementById('newChatLabel').textContent = this.t('newChat');
                 this.messageInput.placeholder = this.t('placeholder');
                 
                 // Update welcome message
@@ -1242,29 +795,7 @@
                 const currentLanguage = document.getElementById('currentLanguage');
                 if (currentLanguage) currentLanguage.textContent = this.t('name');
                 
-                // Update model selector
-                const modelSelector = document.getElementById('modelSelector');
-                if (modelSelector) {
-                    const modelText = modelSelector.querySelector('div:nth-child(2)');
-                    if (modelText && modelText.nextSibling) {
-                        modelText.nextSibling.textContent = this.t('model');
-                    }
-                }
-            }
-
-            createFloatingParticles() {
-                const particlesContainer = document.getElementById('floatingParticles');
-                const particleCount = 20;
-                
-                for (let i = 0; i < particleCount; i++) {
-                    const particle = document.createElement('div');
-                    particle.className = 'particle';
-                    particle.style.left = Math.random() * 100 + '%';
-                    particle.style.top = Math.random() * 100 + '%';
-                    particle.style.animationDelay = Math.random() * 6 + 's';
-                    particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
-                    particlesContainer.appendChild(particle);
-                }
+                document.getElementById('modelName').textContent = this.t('model');
             }
 
             switchLanguage(languageCode) {
@@ -1296,6 +827,16 @@
                 if (languageSelector) {
                     languageSelector.addEventListener('click', () => this.showLanguageDropdown());
                 }
+
+                document.addEventListener('click', (e) => {
+                    if (!e.target.closest('#languageMenu')) this.closeLanguageDropdown();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeLanguageDropdown();
+                        this.closeMobileSidebar();
+                    }
+                });
 
                 // Example prompts
                 document.addEventListener('click', (e) => {
@@ -1415,13 +956,9 @@
 
             renderConversations() {
                 this.conversationsEl.innerHTML = this.conversations.map(conv => `
-                    <div class="conversation-item ${conv.id === this.currentConversation?.id ? 'active' : ''}" 
-                         onclick="chatApp.selectConversation('${conv.id}')">
-                        <svg class="icon" fill="currentColor" viewBox="0 0 16 16">
-                            <path d="M2.678 11.894a1 1 0 0 1 .287.801 10.97 10.97 0 0 1-.398 2c1.395-.323 2.247-.697 2.634-.893a1 1 0 0 1 .71-.074A8.06 8.06 0 0 0 8 14c3.996 0 7-2.807 7-6 0-3.192-3.004-6-7-6S1 4.808 1 8c0 1.468.617 2.83 1.678 3.894zm-.493 3.905a21.682 21.682 0 0 1-.713.129c-.2.032-.352-.176-.273-.362a9.68 9.68 0 0 0 .244-.637l.003-.01c.248-.72.45-1.548.524-2.319C.743 11.37 0 9.76 0 8c0-3.866 3.582-7 8-7s8 3.134 8 7-3.582 7-8 7a9.06 9.06 0 0 1-2.347-.306c-.52.263-1.639.742-3.468 1.105z"/>
-                        </svg>
-                        <span class="title">${this.escapeHtml(conv.title)}</span>
-                    </div>
+                    <button class="conversation-item ${conv.id === this.currentConversation?.id ? 'active' : ''}"
+                            ${conv.id === this.currentConversation?.id ? 'aria-current="true"' : ''}
+                            onclick="chatApp.selectConversation('${conv.id}')">${this.escapeHtml(conv.title.replace(/^✨ /, ''))}</button>
                 `).join('');
             }
 
@@ -1439,12 +976,9 @@
                     
                     return `
                         <div class="message ${message.role}" data-message-id="${index}">
-                            <div class="message-inner">
-                                <div class="message-avatar">
-                                    ${message.role === 'user' ? '👤' : '🤖'}
-                                </div>
+                                <div class="message-author">${message.role === 'user' ? '' : 'MPX AI'}</div>
                                 <div class="message-content">
-                                    <div class="message-text">${this.formatMessage(message.content)}</div>
+                                    <div class="message-text" dir="auto">${this.formatMessage(message.content)}</div>
                                     ${isLastAssistant ? `
                                         <div class="message-actions">
                                             <button class="action-btn" onclick="chatApp.regenerateResponse()" title="${this.t('regenerate')}">
@@ -1464,11 +998,11 @@
                                         </div>
                                     ` : ''}
                                 </div>
-                            </div>
                         </div>
                     `;
                 }).join('');
 
+                this.messagesEl.querySelectorAll('pre code').forEach(el => hljs.highlightElement(el));
                 this.scrollToBottom();
             }
 
@@ -1486,7 +1020,7 @@
                             <div class="code-block">
                                 <div class="code-block-header">
                                     <span>${language}</span>
-                                    <button class="copy-btn" onclick="chatApp.copyCode(this)" data-code="${this.escapeHtml(code)}">
+                                    <button class="copy-btn" onclick="chatApp.copyCode(this)">
                                         ${this.t('copy')}
                                     </button>
                                 </div>
@@ -1503,7 +1037,7 @@
             }
 
             showEmptyState() {
-                this.emptyState.style.display = 'flex';
+                this.emptyState.style.display = 'block';
                 this.messagesEl.innerHTML = '';
                 this.messagesEl.appendChild(this.emptyState);
             }
@@ -1688,8 +1222,7 @@
                 indicator.className = 'message assistant';
                 indicator.id = 'typing-indicator';
                 indicator.innerHTML = `
-                    <div class="message-inner">
-                        <div class="message-avatar">🤖</div>
+                    <div class="message-author">MPX AI</div>
                         <div class="message-content">
                             <div class="typing-indicator">
                                 <div class="typing-dot"></div>
@@ -1697,7 +1230,6 @@
                                 <div class="typing-dot"></div>
                             </div>
                         </div>
-                    </div>
                 `;
                 
                 this.messagesEl.appendChild(indicator);
@@ -1724,18 +1256,14 @@
 
                 // Add error message
                 const errorMessage = document.createElement('div');
-                errorMessage.className = 'message assistant';
+                errorMessage.className = 'message assistant error';
+                errorMessage.setAttribute('role', 'alert');
                 errorMessage.innerHTML = `
-                    <div class="message-inner">
-                        <div class="message-avatar">⚠️</div>
-                        <div class="message-content">
-                            <div class="error-message">
-                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                    <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
-                                </svg>
-                                ${this.t('error')}
-                                ${error.message ? `<br><small>${this.escapeHtml(error.message)}</small>` : ''}
-                            </div>
+                    <div class="message-author">MPX AI</div>
+                    <div class="message-content">
+                        <div class="error-message">
+                            <strong>${this.t('error')}</strong>
+                            ${error.message ? `<small>${this.escapeHtml(error.message)}</small>` : ''}
                         </div>
                     </div>
                 `;
@@ -1757,7 +1285,7 @@
             }
 
             async copyCode(button) {
-                const code = button.dataset.code;
+                const code = button.closest('.code-block').querySelector('pre code').textContent;
                 try {
                     await navigator.clipboard.writeText(code);
                     const originalText = button.textContent;
@@ -1770,121 +1298,47 @@
                 }
             }
 
-            showToast(message) {
-                const toast = document.createElement('div');
-                toast.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
-                    background: var(--green-500);
-                    color: white;
-                    padding: 12px 16px;
-                    border-radius: 8px;
-                    font-size: 14px;
-                    z-index: 10000;
-                    animation: slideIn 0.3s ease-out;
-                `;
-                toast.textContent = message;
-                document.body.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.animation = 'slideOut 0.3s ease-out forwards';
-                    setTimeout(() => toast.remove(), 300);
-                }, 2000);
-            }
-
             scrollToBottom() {
                 requestAnimationFrame(() => {
                     this.chatContainer.scrollTop = this.chatContainer.scrollHeight;
                 });
             }
 
+            closeLanguageDropdown() {
+                document.querySelector('.language-dropdown')?.remove();
+                document.getElementById('languageSelector').setAttribute('aria-expanded', 'false');
+            }
+
             showLanguageDropdown() {
-                const languages = Object.entries(this.languages);
+                if (document.querySelector('.language-dropdown')) {
+                    this.closeLanguageDropdown();
+                    return;
+                }
+
                 const dropdown = document.createElement('div');
                 dropdown.className = 'language-dropdown';
-                dropdown.style.cssText = `
-                    position: absolute;
-                    top: 100%;
-                    right: 0;
-                    background: rgba(15, 23, 42, 0.98);
-                    backdrop-filter: blur(20px);
-                    border: 1px solid rgba(255, 255, 255, 0.1);
-                    border-radius: 12px;
-                    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
-                    z-index: 1000;
-                    max-height: 300px;
-                    overflow-y: auto;
-                    min-width: 200px;
-                    animation: dropdownSlide 0.2s ease-out;
-                    margin-top: 8px;
-                `;
-
-                dropdown.innerHTML = languages.map(([code, lang]) => `
-                    <div class="language-option ${code === this.currentLanguage ? 'active' : ''}" 
-                         onclick="chatApp.selectLanguage('${code}')"
-                         style="
-                            padding: 12px 16px;
-                            cursor: pointer;
-                            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-                            transition: all 0.2s;
-                            color: ${code === this.currentLanguage ? '#667eea' : '#ffffff'};
-                            font-weight: ${code === this.currentLanguage ? '600' : '400'};
-                         ">
-                        ${lang.name}
-                    </div>
+                dropdown.innerHTML = Object.entries(this.languages).map(([code, lang]) => `
+                    <button class="language-option ${code === this.currentLanguage ? 'active' : ''}" lang="${code}"
+                            onclick="chatApp.selectLanguage('${code}')">${lang.name}</button>
                 `).join('');
-
-                // Remove existing dropdown
-                const existing = document.querySelector('.language-dropdown');
-                if (existing) existing.remove();
-
-                // Add new dropdown
-                document.getElementById('languageSelector').style.position = 'relative';
-                document.getElementById('languageSelector').appendChild(dropdown);
-
-                // Close on outside click
-                setTimeout(() => {
-                    document.addEventListener('click', (e) => {
-                        if (!e.target.closest('.language-dropdown') && !e.target.closest('#languageSelector')) {
-                            dropdown.remove();
-                        }
-                    }, { once: true });
-                }, 100);
+                document.getElementById('languageMenu').appendChild(dropdown);
+                document.getElementById('languageSelector').setAttribute('aria-expanded', 'true');
             }
 
             selectLanguage(code) {
                 this.switchLanguage(code);
-                document.querySelector('.language-dropdown')?.remove();
-                this.showToast(`Language switched to ${this.t('name')}`);
+                this.closeLanguageDropdown();
+                document.getElementById('languageSelector').focus();
             }
 
-            showToast(message, type = 'info') {
+            showToast(message) {
+                document.querySelector('.toast')?.remove();
                 const toast = document.createElement('div');
-                toast.style.cssText = `
-                    position: fixed;
-                    top: 20px;
-                    right: 20px;
-                    background: ${type === 'success' ? 'linear-gradient(135deg, #10B981, #059669)' : 
-                                type === 'error' ? 'linear-gradient(135deg, #EF4444, #DC2626)' : 
-                                'linear-gradient(135deg, #667eea, #764ba2)'};
-                    color: white;
-                    padding: 16px 20px;
-                    border-radius: 12px;
-                    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-                    z-index: 10000;
-                    max-width: 300px;
-                    animation: slideIn 0.3s ease-out;
-                    backdrop-filter: blur(10px);
-                    font-weight: 500;
-                `;
+                toast.className = 'toast';
+                toast.setAttribute('role', 'status');
                 toast.textContent = message;
                 document.body.appendChild(toast);
-
-                setTimeout(() => {
-                    toast.style.animation = 'slideOut 0.3s ease-in forwards';
-                    setTimeout(() => toast.remove(), 300);
-                }, 3000);
+                setTimeout(() => toast.remove(), 2500);
             }
 
             escapeHtml(text) {
@@ -1893,52 +1347,6 @@
                 return div.innerHTML;
             }
         }
-
-        // Add CSS animations for toast and language dropdown
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            @keyframes slideOut {
-                from { transform: translateX(0); opacity: 1; }
-                to { transform: translateX(100%); opacity: 0; }
-            }
-            @keyframes dropdownSlide {
-                from { 
-                    opacity: 0; 
-                    transform: translateY(-10px) scale(0.95); 
-                }
-                to { 
-                    opacity: 1; 
-                    transform: translateY(0) scale(1); 
-                }
-            }
-            .language-option:hover {
-                background: rgba(102, 126, 234, 0.1) !important;
-                color: #667eea !important;
-            }
-            .language-selector {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                padding: 8px 12px;
-                background: rgba(0, 0, 0, 0.1);
-                border: 1px solid rgba(255, 255, 255, 0.1);
-                border-radius: 12px;
-                color: var(--text-primary);
-                font-size: 14px;
-                cursor: pointer;
-                transition: all 0.2s;
-                margin-left: 12px;
-            }
-            .language-selector:hover {
-                background: rgba(0, 0, 0, 0.2);
-                border-color: rgba(255, 255, 255, 0.2);
-            }
-        `;
-        document.head.appendChild(style);
 
         // Initialize the application
         const chatApp = new AdvancedChatGPT();
